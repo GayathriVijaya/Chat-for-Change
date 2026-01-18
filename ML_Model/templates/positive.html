@@ -1,0 +1,90 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Positive Moments</title>
+    <link rel="stylesheet" href="static/positive.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-container">
+          <img src="static/image/chatbot.png" alt="Chat for Change Logo" class="logo" />
+          <h1>Chat for Change</h1>
+        </div>
+      </nav>
+    </header>
+
+    <div class="container">
+      <h2>Your Positive Moments 😊</h2>
+      <div id="momentsContainer" class="moments-grid"></div>
+
+      <button class="add-btn" onclick="window.location.href='/add_positive'">
+        + Add a New Positive Moment
+      </button>
+    </div>
+
+    <script src="static/positive_moments.js"></script>
+  </body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Positive Moments</title>
+    <link rel="stylesheet" href="static/cards.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="static/image/chatbot.png" alt="Chat for Change Logo" class="logo">
+                <h1>Chat for Change</h1>
+            </div>
+            <ul>
+                
+                    <li><a href="{{ url_for('home') }}">🏠 Home</a></li>
+                    <li><a href="{{ url_for('about') }}">ℹ️ About Us</a></li>
+                    <li><a href="{{ url_for('contact') }}">📩 Contact Us</a></li>
+                    <li><a href="{{ url_for('positive') }}">🌟 Light Within</a></li>
+                    <li><a href="{{ url_for('blog') }}">📝 Blog</a></li>
+               
+                
+
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Your Positive Moments ✨</h2>
+        <!-- <p class="intro-message">
+            Life can sometimes feel overwhelming, but remember—you've already lived through beautiful, joyful moments.  
+            Revisit your positive memories to remind yourself of the strength, happiness, and love you have experienced.  
+            Let these moments lift you up, inspire hope, and bring a smile to your face. You are stronger than you think. 💙
+        </p> -->
+        <p class="intro-message">
+            Life can sometimes feel overwhelming, but remember—you've already lived through beautiful, joyful moments.  
+            Revisit your positive memories to remind yourself of the strength, happiness, and love you have experienced.  
+            Let these moments lift you up, inspire hope, and bring a smile to your face. You are stronger than you think. 💙  
+        
+            Even on the hardest days, there is light within you. Every smile, every victory, every moment of kindness—  
+            they all shape the wonderful person you are today.  
+        
+            Take a deep breath, embrace the warmth of your best memories, and know that better days are ahead.  
+            You are loved, you are valued, and you are never alone. ✨💫  
+        </p>
+        
+        
+        <div class="moments-grid" id="momentsContainer">
+            <!-- Cards will be dynamically added here -->
+        </div>
+        <button class="add-btn" onclick="window.location.href='/add_positive'">
+            + Add a New Positive Moment
+        </button>
+    </div>
+
+    <script src="static/positive_moments.js"></script>
+</body>
+</html>

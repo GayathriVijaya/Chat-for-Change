@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="static/signin.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-container">
+          <img
+            src="static/image/chatbot.png"
+            alt="Chat for Change Logo"
+            class="logo"
+          />
+          <h1>Chat for Change</h1>
+        </div>
+      </nav>
+    </header>
+    <div class="container" id="loginBox">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button id="loginBtn">Login</button>
+      <p id="message"></p>
+
+      <p class="toggle">
+        <a href="{{ url_for('signup') }}">Don't have an account? Sign Up</a>
+      </p>
+    </div>
+    <script>
+        document.getElementById("loginBtn").addEventListener("click", async function () {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+        
+            const response = await fetch("http://localhost:3001/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password })
+            });
+        
+            const result = await response.json();
+            const messageElement = document.getElementById("message");
+            messageElement.innerText = result.message;
+            messageElement.style.color = response.ok ? "green" : "red";
+        
+            if (response.ok) {
+                setTimeout(() => {
+                    window.location.href = result.redirect;
+                }, 1000);
+            }
+        });
+        
+    </script>
+  </body>
+</html>

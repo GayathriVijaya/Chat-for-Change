@@ -1,0 +1,326 @@
+/* .moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.moment-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+    text-align: left;
+    transition: transform 0.2s ease-in-out;
+}
+
+.moment-card:hover {
+    transform: scale(1.02);
+}
+
+.moment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.moment-card p {
+    margin: 5px 0;
+    color: #444;
+}
+
+.moment-img {
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.card-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.edit-btn, .delete-btn {
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color:  #f0f8ff;
+}
+
+header {
+    background-color: #0b3057;
+    color: white;
+    padding: 1rem;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+} */
+
+/* .logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 60px;  
+    height: auto;
+    margin-right: 8px;  
+}
+
+h1 {
+    font-size: 22px;  
+    margin: 0;
+    font-family: Arial, sans-serif; 
+}
+nav h1 {
+    font-size: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.add-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-left: 850px;
+}
+
+
+.add-btn:hover {
+  background-color: #0056b3;
+} */ .moments-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.moment-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 8px rgba(58, 97, 189, 0.788);
+    text-align: left;
+    transition: transform 0.2s ease-in-out;
+    margin-left: 40px;
+}
+
+.moment-card:hover {
+    transform: scale(1.02);
+}
+
+.moment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+.moment-card p {
+    margin: 5px 0;
+    color: #444;
+}
+
+.moment-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.card-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.edit-btn, .delete-btn {
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+}
+
+header {
+    background-color: #0b3057;
+    color: white;
+    padding: 1rem;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+nav h1 {
+    font-size: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 60px;
+    height: auto;
+    margin-right: 8px;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+.add-btn,
+.save-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  
+  display: block; /* Makes sure buttons take full width inside their container */
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+
+.add-btn:hover,
+.save-btn:hover {
+  background-color: #0056b3;
+}
+
+h2{
+    margin-top: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro-message {
+    font-size: 20px;
+    color: #0a3d62; /* Deep navy blue */
+
+
+    text-align: center;
+    margin-bottom: 20px;
+    max-width: 90%;
+    line-height: 2;
+    background: linear-gradient(to right, rgba(176, 224, 230, 0.8), rgba(100, 149, 237, 0.8));
+
+
+
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-in-out;
+    justify-content: center;
+    margin-left: 100px;
+}
+
+/* Soft fade-in effect */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

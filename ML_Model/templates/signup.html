@@ -1,0 +1,99 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="static/signin.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="static/image/chatbot.png" alt="Chat for Change Logo" class="logo">
+                <h1>Chat for Change</h1>
+            </div>
+        </nav>
+    </header>
+    <div class="container" id="signupForm">
+        <h2>Sign Up</h2>
+        <input type="text" id="username" placeholder="Username" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Sign Up</button>
+        <p id="message"></p>
+        <p class="toggle"><a href="{{ url_for('signin') }}">Already have an account? Login</a></p>
+
+    </div>
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+        
+            const username = document.getElementById("username").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+        
+            const response = await fetch("http://localhost:3001/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, email, password })
+            });
+        
+            const result = await response.json();
+            document.getElementById("message").innerText = result.message;
+            document.getElementById("message").style.color = response.ok ? "green" : "red";
+        });
+        </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="static/signin.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="static/image/chatbot.png" alt="Chat for Change Logo" class="logo">
+                <h1>Chat for Change</h1>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Sign Up</h2>
+        <form id="signupForm">  <!-- ✅ Wrapped inputs in <form> -->
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Sign Up</button>  <!-- ✅ Now correctly submits -->
+        </form>
+        <p id="message"></p>
+        <p class="toggle"><a href="{{ url_for('signin') }}">Already have an account? Login</a></p> <!-- ✅ Fixed URL -->
+    </div>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const response = await fetch("http://localhost:3001/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, email, password })
+            });
+
+            const result = await response.json();
+            document.getElementById("message").innerText = result.message;
+            document.getElementById("message").style.color = response.ok ? "green" : "red";
+        });
+    </script>
+</body>
+</html>

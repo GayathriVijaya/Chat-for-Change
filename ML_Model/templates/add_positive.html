@@ -1,0 +1,228 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Positive Moment</title>
+    <link rel="stylesheet" href="static/positive.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="static/image/chatbot.png" alt="Chat for Change Logo" class="logo">
+                <h1>Chat for Change</h1>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Add/Edit a Positive Moment ✨</h2>
+        <form id="momentForm">
+            <input type="text" id="title" placeholder="Title (e.g., A Great Day)" required>
+            <input type="date" id="date" required>
+            <select id="emoji">
+                <option value="😊">😊 Happy</option>
+                <option value="🎉">🎉 Celebration</option>
+                <option value="💖">💖 Love</option>
+                <option value="🌅">🌅 Peaceful</option>
+            </select>
+            <textarea id="description" placeholder="Describe your moment..." required></textarea>
+            <button type="submit" class="save-btn">Save Moment</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const momentForm = document.getElementById("momentForm");
+            let editIndex = localStorage.getItem("editIndex");
+            let editMoment = JSON.parse(localStorage.getItem("editMoment"));
+
+            if (editMoment) {
+                document.getElementById("title").value = editMoment.title;
+                document.getElementById("date").value = editMoment.date;
+                document.getElementById("emoji").value = editMoment.emoji;
+                document.getElementById("description").value = editMoment.description;
+            }
+
+            momentForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                let moments = JSON.parse(localStorage.getItem("moments")) || [];
+                const title = document.getElementById("title").value;
+                const date = document.getElementById("date").value;
+                const emoji = document.getElementById("emoji").value;
+                const description = document.getElementById("description").value;
+
+                const newMoment = { title, date, emoji, description };
+
+                if (editIndex !== null) {
+                    moments[editIndex] = newMoment;
+                } else {
+                    moments.push(newMoment);
+                }
+
+                localStorage.setItem("moments", JSON.stringify(moments));
+                localStorage.removeItem("editIndex");
+                localStorage.removeItem("editMoment");
+                window.location.href = "/positive";
+            });
+        });
+    </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add a Positive Moment</title>
+    <link rel="stylesheet" href="static/positive.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-container">
+          <img
+            src="static/image/chatbot.png"
+            alt="Chat for Change Logo"
+            class="logo"
+          />
+          <h1>Chat for Change</h1>
+          
+        </div>
+        <ul>
+            <li><a href="{{ url_for('home') }}">🏠 Home</a></li>
+            <li><a href="{{ url_for('about') }}">ℹ️ About Us</a></li>
+            <li><a href="{{ url_for('contact') }}">📩 Contact Us</a></li>
+            <li><a href="{{ url_for('positive') }}">🌟 Light Within</a></li>
+            <li><a href="{{ url_for('blog') }}">📝 Blog</a></li>
+        </ul>
+        
+      </nav>
+    </header>
+
+    <div class="container">
+      <h2>Add a Positive Moment ✨</h2>
+      <form id="momentForm">
+        <input
+          type="text"
+          id="title"
+          placeholder="Title (e.g., A Great Day)"
+          required
+        />
+        <input type="date" id="date" required />
+        <select id="emoji">
+          <option value="😊">😊 Happy</option>
+          <option value="🎉">🎉 Celebration</option>
+          <option value="💖">💖 Love</option>
+          <option value="🌅">🌅 Peaceful</option>
+          <option value="😂">😂 Funny</option>
+          <option value="🤩">🤩 Exciting</option>
+          <option value="🥰">🥰 Heartwarming</option>
+          <option value="💪">💪 Motivational</option>
+          <option value="🌟">🌟 Achievement</option>
+          <option value="🎶">🎶 Musical</option>
+          <option value="📚">📚 Learning</option>
+          <option value="🏆">🏆 Success</option>
+          <option value="🍀">🍀 Lucky</option>
+          <option value="🌈">🌈 Hopeful</option>
+          <option value="☀️">☀️ Bright Day</option>
+          <option value="🤗">🤗 Grateful</option>
+          <option value="🏖️">🏖️ Vacation</option>
+          <option value="🎭">🎭 Creative</option>
+          <option value="🌺">🌺 Beautiful</option>
+          <option value="🍰">🍰 Sweet Moment</option>
+        </select>
+        <textarea
+          id="description"
+          placeholder="Describe your moment..."
+          required
+        ></textarea>
+        <input type="file" id="imageInput" accept="image/*" />
+        <button type="submit" class="save-btn">Save Moment</button>
+      </form>
+    </div>
+
+    <!-- <div class="moments-grid" id="momentsContainer"></div> -->
+    <script src="static/positive_moments.js"></script>
+
+    <!-- <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const momentForm = document.getElementById("momentForm");
+            const momentsContainer = document.getElementById("momentsContainer");
+            const imageInput = document.getElementById("imageInput");
+
+            let moments = JSON.parse(localStorage.getItem("moments")) || [];
+
+            function displayMoments() {
+                momentsContainer.innerHTML = "";
+                moments.forEach((moment, index) => {
+                    const card = document.createElement("div");
+                    card.classList.add("moment-card");
+                    card.innerHTML = `
+                        ${moment.image ? `<img src="${moment.image}" alt="Moment Image" class="moment-img">` : ""}
+                        <div class="moment-header">
+                            <h3>${moment.emoji} ${moment.title}</h3>
+                            <p class="date">${moment.date}</p>
+                        </div>
+                        <p class="desc">${moment.description}</p>
+                        <div class="card-buttons">
+                            <button class="edit-btn" onclick="editMoment(${index})">Edit</button>
+                            <button class="delete-btn" onclick="deleteMoment(${index})">Delete</button>
+                        </div>
+                    `;
+                    momentsContainer.appendChild(card);
+                });
+            }
+
+            function saveMoment(event) {
+                event.preventDefault();
+                const title = document.getElementById("title").value;
+                const date = document.getElementById("date").value;
+                const emoji = document.getElementById("emoji").value;
+                const description = document.getElementById("description").value;
+
+                let imageData = "";
+                const file = imageInput.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onload = () => {
+                        imageData = reader.result;
+                        saveToLocalStorage({ title, date, emoji, description, image: imageData });
+                    };
+                } else {
+                    saveToLocalStorage({ title, date, emoji, description, image: null });
+                }
+            }
+
+            function saveToLocalStorage(moment) {
+                moments.push(moment);
+                localStorage.setItem("moments", JSON.stringify(moments));
+                window.location.href = "/positive";
+            }
+
+            window.editMoment = (index) => {
+                localStorage.setItem("editIndex", index);
+                localStorage.setItem("editMoment", JSON.stringify(moments[index]));
+                window.location.href = "/add_positive";
+            };
+
+            window.deleteMoment = (index) => {
+                const confirmDelete = confirm("Are you sure you want to delete this moment?");
+                if (confirmDelete) {
+                    moments.splice(index, 1);
+                    localStorage.setItem("moments", JSON.stringify(moments));
+                    displayMoments();
+                }
+            };
+
+            if (momentForm) {
+                momentForm.addEventListener("submit", saveMoment);
+            }
+
+            //displayMoments();
+        });
+    </script> -->
+  </body>
+</html>
